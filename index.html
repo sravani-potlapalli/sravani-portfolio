@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sravani Potlapalli — Senior Product Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0c0c0b;
+      --surface: #151513;
+      --surface2: #1e1e1b;
+      --border: rgba(255,255,255,0.07);
+      --border-hover: rgba(255,255,255,0.15);
+      --text: #f0ede8;
+      --muted: #807b70;
+      --accent: #c9a96e;
+      --accent-dim: rgba(201,169,110,0.13);
+      --accent-dim2: rgba(201,169,110,0.06);
+      --green: #4caf84;
+      --blue: #5b8fd4;
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'Outfit', sans-serif;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: var(--sans); font-weight: 300; line-height: 1.7; overflow-x: hidden; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.1rem 5vw;
+      border-bottom: 1px solid var(--border);
+      background: rgba(12,12,11,0.88);
+      backdrop-filter: blur(20px);
+    }
+    .nav-name { font-family: var(--serif); font-size: 1.05rem; font-weight: 600; letter-spacing: 0.02em; }
+    .nav-links { display: flex; gap: 2rem; align-items: center; }
+    .nav-links a { text-decoration: none; color: var(--muted); font-size: 0.76rem; letter-spacing: 0.1em; text-transform: uppercase; transition: color 0.2s; font-weight: 400; }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-cta { border: 1px solid var(--accent) !important; color: var(--accent) !important; padding: 0.38rem 1rem; border-radius: 2px; }
+    .nav-cta:hover { background: var(--accent-dim) !important; }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-rows: 1fr auto;
+      padding: 9rem 5vw 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg-text {
+      position: absolute; top: 48%; left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: var(--serif); font-size: clamp(9rem, 20vw, 22rem); font-weight: 600;
+      color: rgba(255,255,255,0.016); white-space: nowrap; pointer-events: none;
+      letter-spacing: -0.04em; user-select: none;
+    }
+    .hero-content { display: flex; flex-direction: column; justify-content: center; }
+    .eyebrow-line {
+      font-size: 0.7rem; letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 1.8rem;
+      display: flex; align-items: center; gap: 0.8rem;
+      animation: fadeUp 0.7s ease both;
+    }
+    .eyebrow-line::before { content: ''; width: 2.5rem; height: 1px; background: var(--accent); flex-shrink: 0; }
+    h1 {
+      font-family: var(--serif); font-size: clamp(3.4rem, 7.5vw, 6.5rem);
+      line-height: 1.03; font-weight: 400; max-width: 16ch; margin-bottom: 2.2rem;
+      animation: fadeUp 0.7s 0.1s ease both;
+    }
+    h1 em { font-style: italic; color: var(--accent); }
+    .hero-sub {
+      font-size: 1rem; color: var(--muted); max-width: 36rem; line-height: 1.85;
+      margin-bottom: 2.4rem; animation: fadeUp 0.7s 0.18s ease both;
+    }
+    .hero-actions { display: flex; gap: 1rem; animation: fadeUp 0.7s 0.26s ease both; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      text-decoration: none; padding: 0.75rem 1.6rem;
+      font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase;
+      font-family: var(--sans); font-weight: 400; transition: all 0.2s;
+      border-radius: 2px; cursor: pointer; border: none;
+    }
+    .btn-primary { background: var(--accent); color: #0c0c0b; }
+    .btn-primary:hover { background: #d4b47e; transform: translateY(-1px); }
+    .btn-ghost { border: 1px solid var(--border-hover); color: var(--muted); background: transparent; }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* MARQUEE TICKER */
+    .ticker-wrap {
+      margin-top: 4rem;
+      border-top: 1px solid var(--border);
+      overflow: hidden;
+      padding: 1.1rem 0;
+      white-space: nowrap;
+    }
+    .ticker {
+      display: inline-block;
+      animation: ticker 28s linear infinite;
+      font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--muted);
+    }
+    .ticker span { margin: 0 2.5rem; }
+    .ticker span.accent { color: var(--accent); }
+    @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* PHILOSOPHY STRIP */
+    .phil-strip {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    }
+    .phil-card {
+      padding: 2.4rem 2rem; border-right: 1px solid var(--border);
+      transition: background 0.2s;
+    }
+    .phil-card:last-child { border-right: none; }
+    .phil-card:hover { background: var(--accent-dim2); }
+    .phil-num {
+      font-family: var(--serif); font-size: 2.8rem; font-weight: 600;
+      color: rgba(201,169,110,0.2); line-height: 1; margin-bottom: 1rem;
+    }
+    .phil-title { font-size: 0.82rem; font-weight: 500; color: var(--text); margin-bottom: 0.5rem; letter-spacing: 0.02em; }
+    .phil-body { font-size: 0.78rem; color: var(--muted); line-height: 1.7; }
+
+    /* SECTION SCAFFOLDING */
+    section { padding: 6rem 5vw; }
+    .section-header {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      margin-bottom: 3rem; padding-bottom: 1.2rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .eyebrow { font-size: 0.68rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.5rem; }
+    h2 { font-family: var(--serif); font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 400; line-height: 1.15; }
+    h2 em { font-style: italic; color: var(--accent); }
+    .section-count { font-family: var(--serif); font-size: 3.5rem; font-weight: 600; color: rgba(255,255,255,0.05); line-height: 1; }
+
+    /* CASE CARDS */
+    .cases-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); }
+    .case-card {
+      background: var(--surface); padding: 2.2rem 2rem;
+      display: flex; flex-direction: column; gap: 1rem;
+      transition: background 0.25s;
+    }
+    .case-card:hover { background: var(--surface2); }
+    .case-card.featured {
+      grid-column: span 2;
+      background: var(--accent-dim2);
+      border-left: 2px solid var(--accent);
+      display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem;
+      align-items: start; padding: 2.8rem;
+    }
+    .case-card.featured:hover { background: rgba(201,169,110,0.08); }
+    .featured-left { display: flex; flex-direction: column; gap: 1rem; }
+    .featured-right { display: flex; flex-direction: column; gap: 1.2rem; padding-top: 0.2rem; }
+
+    .case-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.2rem; }
+    .case-company { font-size: 0.66rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); font-weight: 500; }
+    .case-badge { font-size: 0.63rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.18rem 0.55rem; border-radius: 2px; font-weight: 500; flex-shrink: 0; }
+    .badge-build { background: rgba(76,175,132,0.12); color: var(--green); }
+    .badge-scale { background: rgba(91,143,212,0.12); color: var(--blue); }
+    .badge-strategy { background: rgba(201,169,110,0.12); color: var(--accent); }
+    .badge-data { background: rgba(224,92,75,0.1); color: #e07b6a; }
+
+    .case-title { font-family: var(--serif); font-size: 1.25rem; font-weight: 400; line-height: 1.25; color: var(--text); }
+    .case-problem { font-size: 0.82rem; color: var(--muted); line-height: 1.75; }
+
+    /* PULL QUOTE inside featured */
+    .pull-quote {
+      border-left: 2px solid var(--accent);
+      padding: 0.8rem 1.2rem;
+      background: rgba(201,169,110,0.06);
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      font-style: italic;
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .case-outcomes { display: flex; flex-direction: column; gap: 0.6rem; margin-top: auto; }
+    .outcome { display: flex; align-items: baseline; gap: 0.7rem; font-size: 0.8rem; }
+    .outcome-num { font-family: var(--serif); font-size: 1.1rem; font-weight: 600; color: var(--accent); white-space: nowrap; }
+    .outcome-desc { color: var(--muted); line-height: 1.5; }
+
+    .case-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; padding-top: 0.8rem; border-top: 1px solid var(--border); margin-top: auto; }
+    .tag { font-size: 0.63rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); background: rgba(255,255,255,0.04); border: 1px solid var(--border); padding: 0.18rem 0.55rem; border-radius: 2px; }
+
+    /* SKILLS */
+    .skills-layout { display: grid; grid-template-columns: 1fr 2fr; gap: 5rem; align-items: start; }
+    .skills-intro-block {}
+    .skills-headline { font-family: var(--serif); font-size: 1.6rem; font-weight: 400; line-height: 1.3; margin-bottom: 1.2rem; }
+    .skills-intro { font-size: 0.85rem; color: var(--muted); line-height: 1.85; }
+    .skills-groups { display: flex; flex-direction: column; }
+    .skill-group { border-top: 1px solid var(--border); padding: 1.4rem 0; }
+    .skill-group:last-child { border-bottom: 1px solid var(--border); }
+    .skill-group-label { font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.9rem; font-weight: 500; }
+    .skill-pills { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .skill-pill { font-size: 0.78rem; color: var(--text); background: rgba(255,255,255,0.04); border: 1px solid var(--border); padding: 0.3rem 0.8rem; border-radius: 2px; transition: all 0.15s; }
+    .skill-pill:hover { background: var(--accent-dim); border-color: rgba(201,169,110,0.3); color: var(--accent); }
+    .skill-pill.hi { background: var(--accent-dim); border-color: rgba(201,169,110,0.25); color: var(--accent); }
+
+    /* INDUSTRIES */
+    .industries-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1px; background: var(--border); }
+    .industry { background: var(--surface); padding: 2rem 1.5rem; transition: background 0.2s; }
+    .industry:hover { background: var(--surface2); }
+    .industry-glyph {
+      width: 2.2rem; height: 2.2rem; border: 1px solid var(--border); border-radius: 2px;
+      display: flex; align-items: center; justify-content: center; margin-bottom: 1rem;
+      font-size: 0.85rem; font-family: var(--serif); font-weight: 600; color: var(--accent);
+    }
+    .industry-name { font-family: var(--serif); font-size: 1rem; margin-bottom: 0.4rem; font-weight: 400; }
+    .industry-sub { font-size: 0.74rem; color: var(--muted); line-height: 1.6; }
+
+    /* WHY */
+    .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); }
+    .reason { background: var(--surface); padding: 2rem; transition: background 0.2s; }
+    .reason:hover { background: var(--surface2); }
+    .reason-num { font-family: var(--serif); font-size: 2.8rem; font-weight: 600; color: rgba(201,169,110,0.15); line-height: 1; margin-bottom: 0.9rem; }
+    .reason-title { font-family: var(--serif); font-size: 1.1rem; font-weight: 400; margin-bottom: 0.6rem; }
+    .reason-body { font-size: 0.8rem; color: var(--muted); line-height: 1.75; }
+
+    /* CONTACT */
+    .contact-outer { background: var(--surface); }
+    .contact-wrap {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+      min-height: 38vh;
+    }
+    .contact-left {
+      padding: 5rem 5vw;
+      border-right: 1px solid var(--border);
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .contact-heading { font-family: var(--serif); font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 400; line-height: 1.15; margin: 0.8rem 0 1.2rem; }
+    .contact-heading em { font-style: italic; color: var(--accent); }
+    .contact-sub { font-size: 0.88rem; color: var(--muted); line-height: 1.8; max-width: 28rem; }
+    .contact-right {
+      padding: 5rem 5vw;
+      display: flex; flex-direction: column; justify-content: center; gap: 1rem;
+    }
+    .contact-item {
+      display: flex; align-items: center; gap: 1.2rem;
+      padding: 1.3rem 1.6rem;
+      border: 1px solid var(--border); border-radius: 2px;
+      text-decoration: none; color: var(--text); transition: all 0.2s; font-size: 0.85rem;
+    }
+    .contact-item:hover { border-color: var(--accent); background: var(--accent-dim); color: var(--accent); }
+    .contact-item-icon { font-size: 1.1rem; flex-shrink: 0; width: 1.4rem; text-align: center; }
+    .contact-item-label { font-size: 0.65rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; display: block; margin-bottom: 0.15rem; }
+    .contact-item-val { font-weight: 400; font-size: 0.88rem; }
+
+    footer {
+      border-top: 1px solid var(--border); padding: 1.8rem 5vw;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.73rem; color: var(--muted);
+    }
+
+    @media (max-width: 960px) {
+      .phil-strip { grid-template-columns: 1fr 1fr; }
+      .case-card.featured { grid-column: span 2; grid-template-columns: 1fr; }
+      .industries-grid { grid-template-columns: repeat(3, 1fr); }
+      .skills-layout { grid-template-columns: 1fr; gap: 2.5rem; }
+      .why-grid { grid-template-columns: 1fr 1fr; }
+      .contact-wrap { grid-template-columns: 1fr; }
+      .contact-left { border-right: none; border-bottom: 1px solid var(--border); padding: 3rem 5vw; }
+      .contact-right { padding: 3rem 5vw; }
+    }
+    @media (max-width: 640px) {
+      nav { padding: 1rem 1.4rem; }
+      .nav-links a:not(.nav-cta) { display: none; }
+      .hero { padding: 6rem 1.4rem 0; }
+      .cases-grid { grid-template-columns: 1fr; }
+      .case-card.featured { grid-column: span 1; grid-template-columns: 1fr; border-left-width: 2px; }
+      .phil-strip { grid-template-columns: 1fr; }
+      .industries-grid { grid-template-columns: 1fr 1fr; }
+      .why-grid { grid-template-columns: 1fr; }
+      section { padding: 4rem 1.4rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-name">Sravani Potlapalli</div>
+  <div class="nav-links">
+    <a href="#work">Work</a>
+    <a href="#skills">Skills</a>
+    <a href="#industries">Industries</a>
+    <a href="#why">Why me</a>
+    <a href="#contact" class="nav-cta">Connect</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg-text" aria-hidden="true">PM</div>
+  <div class="hero-content">
+    <div class="eyebrow-line">Senior Product Manager · New York, NY</div>
+    <h1>I build products that <em>outlast</em> the roadmap.</h1>
+    <p class="hero-sub">
+      10+ years turning ambiguous, high-stakes problems into platforms that scale — across pharma, healthcare, and financial services. I work at the intersection of strategy, data, and delivery.
+    </p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn btn-primary">Connect with me</a>
+      <a href="#work" class="btn btn-ghost">See the work ↓</a>
+    </div>
+  </div>
+  <div class="ticker-wrap">
+    <div class="ticker">
+      <span>CRM Platforms</span><span class="accent">·</span>
+      <span>Enterprise Data</span><span class="accent">·</span>
+      <span>Healthcare Products</span><span class="accent">·</span>
+      <span>Pharma Compliance</span><span class="accent">·</span>
+      <span>0-to-1 Builds</span><span class="accent">·</span>
+      <span>Platform Scale</span><span class="accent">·</span>
+      <span>Financial Services</span><span class="accent">·</span>
+      <span>Product Governance</span><span class="accent">·</span>
+      <span>Agile Delivery</span><span class="accent">·</span>
+      <span>Salesforce Marketing Cloud</span><span class="accent">·</span>
+      <span>CRM Platforms</span><span class="accent">·</span>
+      <span>Enterprise Data</span><span class="accent">·</span>
+      <span>Healthcare Products</span><span class="accent">·</span>
+      <span>Pharma Compliance</span><span class="accent">·</span>
+      <span>0-to-1 Builds</span><span class="accent">·</span>
+      <span>Platform Scale</span><span class="accent">·</span>
+      <span>Financial Services</span><span class="accent">·</span>
+      <span>Product Governance</span><span class="accent">·</span>
+      <span>Agile Delivery</span><span class="accent">·</span>
+      <span>Salesforce Marketing Cloud</span><span class="accent">·</span>
+    </div>
+  </div>
+</div>
+
+<!-- PHILOSOPHY STRIP -->
+<div class="phil-strip">
+  <div class="phil-card">
+    <div class="phil-num">01</div>
+    <div class="phil-title">I don't just ship features</div>
+    <div class="phil-body">I find the problem underneath the problem — then build something that changes how a team or organization actually works.</div>
+  </div>
+  <div class="phil-card">
+    <div class="phil-num">02</div>
+    <div class="phil-title">Ambiguity is where I do my best work</div>
+    <div class="phil-body">Every role I've taken had a messy, complex, high-stakes problem with no clear owner. I've made those problems mine — and delivered.</div>
+  </div>
+  <div class="phil-card">
+    <div class="phil-num">03</div>
+    <div class="phil-title">From blank canvas to enterprise scale</div>
+    <div class="phil-body">I've built from zero and optimized at scale. I adapt to where the problem is hardest — not where I'm most comfortable.</div>
+  </div>
+  <div class="phil-card">
+    <div class="phil-num">04</div>
+    <div class="phil-title">Outcomes over outputs</div>
+    <div class="phil-body">Pharmacists better serving patients. Compliance teams out of email threads. Data that leaders trust. That's what I optimize for.</div>
+  </div>
+</div>
+
+<!-- WORK -->
+<section id="work">
+  <div class="section-header">
+    <div>
+      <div class="eyebrow">Selected work</div>
+      <h2>Stories worth <em>reading</em></h2>
+    </div>
+    <div class="section-count">07</div>
+  </div>
+
+  <div class="cases-grid">
+
+    <!-- FEATURED -->
+    <div class="case-card featured">
+      <div class="featured-left">
+        <div class="case-top">
+          <div class="case-company">Global Pharmaceutical Company</div>
+          <span class="case-badge badge-build">0-to-1 Build</span>
+        </div>
+        <div class="case-title" style="font-size:1.5rem; line-height:1.2;">A compliance bottleneck that no vendor had solved — so we built it</div>
+        <div class="case-problem">
+          Every marketing email reaching a healthcare professional had to pass through Legal, Medical, and Regulatory review — a process so high-stakes that a single missed step could create real liability. Across dozens of global brands and markets, reviewers were stitching this together through email threads and disconnected workflows. Approvals were slow. Versions were lost. Compliance risk was real.
+          <br/><br/>
+          No off-the-shelf tool existed for this context. I led a full 0-to-1: discovery with reviewers, MVP scoping with engineering, compliance requirement navigation, and delivery. What started as an internal build became something that caught the attention of the platform vendor itself — presented internally as an example of enterprise innovation.
+        </div>
+      </div>
+      <div class="featured-right">
+        <div class="pull-quote">"What starts as fixing a bottleneck can become a product others want to adopt."</div>
+        <div class="case-outcomes">
+          <div class="outcome"><span class="outcome-num">30%</span><span class="outcome-desc">faster review cycles — time that was disappearing into email threads now goes back to teams</span></div>
+          <div class="outcome"><span class="outcome-num">50+</span><span class="outcome-desc">compliance reviewers across many global brands, working in one shared system</span></div>
+          <div class="outcome"><span class="outcome-num">★</span><span class="outcome-desc">Recognized externally — the platform vendor presented it as an example of enterprise innovation</span></div>
+        </div>
+        <div class="case-tags">
+          <span class="tag">0-to-1</span><span class="tag">CRM Platform</span><span class="tag">Compliance Workflow</span><span class="tag">Product Discovery</span><span class="tag">Pharma</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="case-card">
+      <div class="case-top">
+        <div class="case-company">Global Pharmaceutical Company</div>
+        <span class="case-badge badge-scale">Platform Scale</span>
+      </div>
+      <div class="case-title">When every new brand felt like starting over</div>
+      <div class="case-problem">
+        Onboarding a new brand to the CRM platform meant custom engineering work, configuration decisions, and stakeholder alignment — every single time. It didn't scale. I designed a repeatable framework — intake templates, decision trees, governance protocols — that any brand team in any market could follow independently.
+      </div>
+      <div class="case-outcomes">
+        <div class="outcome"><span class="outcome-num">35%</span><span class="outcome-desc">faster brand activation across markets</span></div>
+        <div class="outcome"><span class="outcome-num">25+</span><span class="outcome-desc">brands across 10+ countries on a shared onboarding process</span></div>
+      </div>
+      <div class="case-tags">
+        <span class="tag">Platform Strategy</span><span class="tag">Governance</span><span class="tag">Global Scale</span>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="case-card">
+      <div class="case-top">
+        <div class="case-company">Global Pharmaceutical Company</div>
+        <span class="case-badge badge-scale">Design System</span>
+      </div>
+      <div class="case-title">Stopping 20+ teams from rebuilding the same thing</div>
+      <div class="case-problem">
+        Every campaign launched meant rebuilding the same components from scratch — wasting engineering cycles and producing an inconsistent experience no one could govern. I partnered across UX, Digital, and data teams to audit, define, and ship a library of 100+ reusable modular components — then put governance around it so adoption actually happened.
+      </div>
+      <div class="case-outcomes">
+        <div class="outcome"><span class="outcome-num">25%</span><span class="outcome-desc">faster time-to-market for new campaign features</span></div>
+        <div class="outcome"><span class="outcome-num">20+</span><span class="outcome-desc">global teams building on shared components instead of reinventing</span></div>
+      </div>
+      <div class="case-tags">
+        <span class="tag">Design Systems</span><span class="tag">UX Partnership</span><span class="tag">Governance</span>
+      </div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="case-card">
+      <div class="case-top">
+        <div class="case-company">Large Healthcare Retailer</div>
+        <span class="case-badge badge-data">Data Platform</span>
+      </div>
+      <div class="case-title">The company knew everything about its customers — separately</div>
+      <div class="case-problem">
+        Loyalty data, pharmacy data, digital engagement, third-party enrichment — all siloed. Personalization was guesswork. I worked on building the foundation for a true Customer 360: identity resolution to connect customer records, data enrichment to expand reach, and modeled behavioral signals to power smarter decisions across every touchpoint.
+      </div>
+      <div class="case-outcomes">
+        <div class="outcome"><span class="outcome-num">18%</span><span class="outcome-desc">improvement in forecasting accuracy once unified data was actionable</span></div>
+        <div class="outcome"><span class="outcome-num">30%</span><span class="outcome-desc">fewer data pipeline failures — teams could finally trust what they were working with</span></div>
+      </div>
+      <div class="case-tags">
+        <span class="tag">Customer 360</span><span class="tag">Identity Resolution</span><span class="tag">Data Strategy</span>
+      </div>
+    </div>
+
+    <!-- Card 5 — merged -->
+    <div class="case-card">
+      <div class="case-top">
+        <div class="case-company">Large Healthcare Retailer</div>
+        <span class="case-badge badge-build">Platform &amp; B2B</span>
+      </div>
+      <div class="case-title">Closing the loop — from care delivery intelligence to partner self-serve</div>
+      <div class="case-problem">
+        Two connected problems, one bigger picture. Inside the organization, pharmacy care campaigns were running with almost no real-time visibility — diagnostics were slow, defects surfaced weeks late, and care teams were making decisions in the dark. I helped build an intelligence platform from the ground up: real-time anomaly detection, clinical outcome tracking, and automated campaign monitoring that gave teams live visibility for the first time.
+        <br/><br/>
+        Outside the organization, the health plan partners funding these campaigns had the opposite problem — too little access to their own data. Every report request required internal support, creating a growing bottleneck as partner volume scaled. I worked on a self-serve analytics layer on top of the same platform: client file intake, patient matching, campaign reporting — so partners could track outcomes independently and internal teams could redirect their energy.
+      </div>
+      <div class="case-outcomes">
+        <div class="outcome"><span class="outcome-num">Real-time</span><span class="outcome-desc">campaign anomaly detection — defects caught in hours, not weeks</span></div>
+        <div class="outcome"><span class="outcome-num">Self-serve</span><span class="outcome-desc">health plan partners gained independent access to campaign data and reporting</span></div>
+        <div class="outcome"><span class="outcome-num">Scalable</span><span class="outcome-desc">new products auto-onboard for tracking — the platform grows itself</span></div>
+      </div>
+      <div class="case-tags">
+        <span class="tag">Care Delivery</span><span class="tag">Campaign Intelligence</span><span class="tag">B2B Analytics</span><span class="tag">Self-Serve Platform</span><span class="tag">Pharmacy</span>
+      </div>
+    </div>
+
+    <!-- Card 8 -->
+    <div class="case-card">
+      <div class="case-top">
+        <div class="case-company">Global Financial Services Firm</div>
+        <span class="case-badge badge-data">Enterprise Platform</span>
+      </div>
+      <div class="case-title">Zero margin for error — migrating institutional assets at scale</div>
+      <div class="case-problem">
+        When institutional investors migrate data to a new servicing platform, there is no acceptable failure mode. A missed record or a broken mapping has real financial and regulatory consequences. I directed end-to-end delivery across hundreds of deliverables — coordinating engineering, QA, and client-facing teams — and designed the QA and sign-off processes that kept every migration clean.
+      </div>
+      <div class="case-outcomes">
+        <div class="outcome"><span class="outcome-num">100%</span><span class="outcome-desc">migration accuracy — not a single SLA breach across all client migrations</span></div>
+        <div class="outcome"><span class="outcome-num">45%</span><span class="outcome-desc">fewer post-deployment defects through rigorous pre-release QA I designed</span></div>
+      </div>
+      <div class="case-tags">
+        <span class="tag">Capital Markets</span><span class="tag">Data Migration</span><span class="tag">Enterprise Platform</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" style="background: var(--surface);">
+  <div class="section-header">
+    <div>
+      <div class="eyebrow">Toolkit</div>
+      <h2>Skills &amp; <em>tools</em></h2>
+    </div>
+  </div>
+  <div class="skills-layout">
+    <div class="skills-intro-block">
+      <div class="skills-headline">Full-stack PM fluency.</div>
+      <p class="skills-intro">
+        From strategy and roadmaps to data architecture and delivery tooling — I work across the stack. My technical fluency means I don't just relay requirements; I help teams make better decisions faster.
+      </p>
+    </div>
+    <div class="skills-groups">
+      <div class="skill-group">
+        <div class="skill-group-label">Product craft</div>
+        <div class="skill-pills">
+          <span class="skill-pill hi">Product Strategy</span>
+          <span class="skill-pill hi">0-to-1 Builds</span>
+          <span class="skill-pill hi">Roadmapping</span>
+          <span class="skill-pill">Go-to-Market</span>
+          <span class="skill-pill">Feature Prioritization</span>
+          <span class="skill-pill">OKRs</span>
+          <span class="skill-pill">Product Discovery</span>
+          <span class="skill-pill">MVP Definition</span>
+          <span class="skill-pill">API Products</span>
+          <span class="skill-pill">Stakeholder Management</span>
+          <span class="skill-pill">Vendor Management</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-label">CRM &amp; MarTech</div>
+        <div class="skill-pills">
+          <span class="skill-pill hi">Salesforce Marketing Cloud</span>
+          <span class="skill-pill hi">Marketo</span>
+          <span class="skill-pill">CDP</span>
+          <span class="skill-pill">HCP Marketing</span>
+          <span class="skill-pill">DTC Marketing</span>
+          <span class="skill-pill">Email Marketing</span>
+          <span class="skill-pill">Omnichannel Engagement</span>
+          <span class="skill-pill">Regulatory Compliance</span>
+          <span class="skill-pill">Marketing Automation</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-label">Data &amp; analytics</div>
+        <div class="skill-pills">
+          <span class="skill-pill hi">Snowflake</span>
+          <span class="skill-pill hi">Azure</span>
+          <span class="skill-pill">GCP</span>
+          <span class="skill-pill">Databricks</span>
+          <span class="skill-pill">SQL</span>
+          <span class="skill-pill">Tableau</span>
+          <span class="skill-pill">A/B Testing</span>
+          <span class="skill-pill">KPI Development</span>
+          <span class="skill-pill">AI / ML</span>
+          <span class="skill-pill">Gen AI</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-label">Delivery &amp; process</div>
+        <div class="skill-pills">
+          <span class="skill-pill hi">Agile / Scrum</span>
+          <span class="skill-pill hi">SAFe / PI Planning</span>
+          <span class="skill-pill hi">Backlog Refinement</span>
+          <span class="skill-pill hi">Sprint Planning</span>
+          <span class="skill-pill">Grooming &amp; Prioritization</span>
+          <span class="skill-pill">Demo Facilitation</span>
+          <span class="skill-pill">JIRA</span>
+          <span class="skill-pill">Confluence</span>
+          <span class="skill-pill">Figma</span>
+          <span class="skill-pill">Miro</span>
+          <span class="skill-pill">Adobe Workfront</span>
+          <span class="skill-pill">Salesforce CRM</span>
+          <span class="skill-pill">SAP</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INDUSTRIES -->
+<section id="industries">
+  <div class="section-header">
+    <div>
+      <div class="eyebrow">Domain experience</div>
+      <h2>Industries I know <em>deeply</em></h2>
+    </div>
+    <div class="section-count">05</div>
+  </div>
+  <div class="industries-grid">
+    <div class="industry">
+      <div class="industry-glyph">Rx</div>
+      <div class="industry-name">Pharmaceutical</div>
+      <div class="industry-sub">HCP &amp; DTC CRM, regulatory compliance workflows, global brand platforms</div>
+    </div>
+    <div class="industry">
+      <div class="industry-glyph">♥</div>
+      <div class="industry-name">Healthcare &amp; Retail</div>
+      <div class="industry-sub">Customer 360, pharmacy care delivery, health plan B2B, loyalty programs</div>
+    </div>
+    <div class="industry">
+      <div class="industry-glyph">$</div>
+      <div class="industry-name">Financial Services</div>
+      <div class="industry-sub">Capital markets, enterprise servicing platforms, institutional data migration</div>
+    </div>
+    <div class="industry">
+      <div class="industry-glyph">⬡</div>
+      <div class="industry-name">eCommerce</div>
+      <div class="industry-sub">Fraud analytics, transaction risk monitoring, consumer data platforms</div>
+    </div>
+    <div class="industry">
+      <div class="industry-glyph">⌥</div>
+      <div class="industry-name">Enterprise SaaS</div>
+      <div class="industry-sub">Salesforce, SAP, data warehousing, large-scale platform modernization</div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section id="why" style="background: var(--surface);">
+  <div class="section-header">
+    <div>
+      <div class="eyebrow">Why work with me</div>
+      <h2>What I bring to <em>your team</em></h2>
+    </div>
+  </div>
+  <div class="why-grid">
+    <div class="reason">
+      <div class="reason-num">01</div>
+      <div class="reason-title">I build for scale, not just for now</div>
+      <div class="reason-body">Repeatable frameworks. Shared component libraries. Governance that sticks. My instinct is always to create infrastructure that compounds — so teams aren't rebuilding from scratch every cycle.</div>
+    </div>
+    <div class="reason">
+      <div class="reason-num">02</div>
+      <div class="reason-title">I turn complexity into clarity</div>
+      <div class="reason-body">Regulatory constraints, global markets, enterprise data pipelines — I've navigated all of it. I take ambiguous, high-stakes problems and turn them into roadmaps that teams can actually execute on.</div>
+    </div>
+    <div class="reason">
+      <div class="reason-num">03</div>
+      <div class="reason-title">I run teams that actually ship</div>
+      <div class="reason-body">I've managed Agile Scrum teams end-to-end — backlog grooming, sprint refinement, prioritization, and demos. Not just attending ceremonies, but owning them. Teams I've run sustain 95%+ on-time delivery and strong sprint completion rates across quarters because the process is tight and the priorities are clear.</div>
+    </div>
+    <div class="reason">
+      <div class="reason-num">04</div>
+      <div class="reason-title">I keep stakeholders in the room, not in the dark</div>
+      <div class="reason-body">I organize and lead sprint demos that turn engineering work into visible progress for stakeholders — so trust builds between business and technical teams with every cycle. From data architecture conversations to C-suite roadmap presentations, I bridge the worlds most PMs treat as separate.</div>
+    </div>
+    <div class="reason">
+      <div class="reason-num">05</div>
+      <div class="reason-title">I'm a builder who can also optimize</div>
+      <div class="reason-body">I've launched greenfield products from nothing and improved mature platforms significantly. I go where the problem is hardest — not where I'm most comfortable.</div>
+    </div>
+    <div class="reason">
+      <div class="reason-num">06</div>
+      <div class="reason-title">My work earns external recognition</div>
+      <div class="reason-body">A compliance tool I built at a global pharma company was recognized by the platform vendor and presented as an example of enterprise innovation. I build things that start conversations beyond my own organization.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<div class="contact-outer" id="contact">
+  <div class="contact-wrap">
+    <div class="contact-left">
+      <div class="eyebrow">Open to opportunities</div>
+      <div class="contact-heading">Let's build something <em>worth shipping.</em></div>
+      <p class="contact-sub">
+        Actively exploring Senior Product Manager and Director of Product roles — ideally in CRM, MarTech, healthcare, or data platform spaces. If you're building something meaningful, I'd love to connect.
+      </p>
+    </div>
+    <div class="contact-right">
+      <a href="https://linkedin.com/in/sravani-pot/" target="_blank" class="contact-item">
+        <span class="contact-item-icon">in</span>
+        <div>
+          <span class="contact-item-label">Connect on LinkedIn</span>
+          <span class="contact-item-val">linkedin.com/in/sravani-pot</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <span>© 2026 Sravani Potlapalli</span>
+  <span>Senior Product Manager · New York, NY</span>
+</footer>
+
+</body>
+</html>
